@@ -1,0 +1,191 @@
+/* =====================================================================
+   style.css — modern, responsive UI for the Student Records system
+   ===================================================================== */
+
+:root {
+    --bg1: #6366f1;
+    --bg2: #8b5cf6;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --danger: #ef4444;
+    --danger-dark: #dc2626;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --card: #ffffff;
+    --shadow: 0 10px 30px rgba(2, 6, 23, .12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Login card (centered) ---------- */
+.container {
+    width: 100%;
+    max-width: 380px;
+    margin: 8vh auto;
+    padding: 36px 32px;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.container h2 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+}
+
+.container::before {
+    content: "🔐";
+    display: block;
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+}
+
+/* ---------- Page shell (dashboard / forms) ---------- */
+.page {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 28px 30px;
+}
+
+/* ---------- Top navigation bar ---------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: rgba(255, 255, 255, .95);
+    border-radius: 14px;
+    padding: 14px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+
+.navbar .brand {
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar .nav-links { display: flex; gap: 10px; align-items: center; }
+
+/* ---------- Headings ---------- */
+h2, h3 { color: var(--ink); }
+.page h2 { margin-top: 0; }
+
+/* ---------- Forms ---------- */
+label { display: block; text-align: left; font-weight: 600; margin: 14px 0 6px; color: var(--muted); font-size: .9rem; }
+
+input, select {
+    width: 100%;
+    padding: 11px 13px;
+    margin: 6px 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: .95rem;
+    background: #f8fafc;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+    background: #fff;
+}
+
+/* ---------- Buttons ---------- */
+button, .btn {
+    display: inline-block;
+    padding: 11px 20px;
+    margin-top: 14px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s, transform .05s;
+}
+
+button:hover, .btn:hover { background: var(--primary-dark); }
+button:active, .btn:active { transform: translateY(1px); }
+
+.btn-light { background: #f1f5f9; color: var(--ink); }
+.btn-light:hover { background: #e2e8f0; }
+
+.btn-danger, button.btn-danger { background: var(--danger); }
+.btn-danger:hover, button.btn-danger:hover { background: var(--danger-dark); }
+
+.btn-sm { padding: 7px 14px; margin-top: 0; font-size: .85rem; }
+
+/* ---------- Table ---------- */
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: .92rem;
+    border: 0;
+}
+
+table th, table td {
+    padding: 12px 14px;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+}
+
+table th {
+    background: #f1f5f9;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: .04em;
+}
+
+table tbody tr:hover { background: #f8fafc; }
+table tr:last-child td { border-bottom: 0; }
+
+/* ---------- Alerts ---------- */
+.alert {
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 0 0 16px;
+    font-size: .92rem;
+}
+.alert-error { background: #fef2f2; color: var(--danger-dark); border: 1px solid #fecaca; }
+.alert ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* ---------- Misc links ---------- */
+a { color: var(--primary); }
+.page-actions { margin-top: 18px; }
+
+@media (max-width: 560px) {
+    .navbar { flex-direction: column; align-items: stretch; text-align: center; }
+    .navbar .nav-links { justify-content: center; }
+}
